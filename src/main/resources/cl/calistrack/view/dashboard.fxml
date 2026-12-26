@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" prefWidth="1180.0" prefHeight="800.0" minWidth="850.0" minHeight="650.0" stylesheets="@calistrack.css" styleClass="app-root">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="topbar">
+            <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="CT" styleClass="brand-mark"/>
+                    <Label text="CALISTRACK" styleClass="brand"/>
+                </HBox>
+                <Label text="ENTRENA. REGISTRA. SUPÉRATE." styleClass="eyebrow"/>
+            </VBox>
+            <Label text="ALMACENAMIENTO LOCAL" styleClass="pill"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="18.0" styleClass="main-content">
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <VBox HBox.hgrow="ALWAYS" spacing="5.0">
+                    <Label text="Tu progreso" styleClass="page-title"/>
+                    <Label text="Registra lo que hiciste, no lo que planeaste." styleClass="muted"/>
+                </VBox>
+                <Button fx:id="btnImportarRegistro" text="Importar registro" styleClass="outline-button"/>
+            </HBox>
+            <HBox spacing="13.0">
+                <VBox HBox.hgrow="ALWAYS" spacing="6.0" styleClass="metric-card">
+                    <Label text="SESIONES" styleClass="eyebrow"/>
+                    <Label fx:id="lblTotalSesiones" text="—" styleClass="metric-value"/>
+                    <Label text="Total registrado" styleClass="muted"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS" spacing="6.0" styleClass="metric-card">
+                    <Label text="REPETICIONES" styleClass="eyebrow"/>
+                    <Label fx:id="lblTotalRepeticiones" text="—" styleClass="metric-value"/>
+                    <Label text="En la última sesión" styleClass="muted"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS" spacing="6.0" styleClass="metric-card">
+                    <Label text="SUEÑO" styleClass="eyebrow"/>
+                    <Label fx:id="lblPromedioSueno" text="— h" styleClass="metric-value"/>
+                    <Label text="Promedio reciente" styleClass="muted"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS" spacing="6.0" styleClass="metric-card">
+                    <Label text="FC NOCTURNA" styleClass="eyebrow"/>
+                    <Label fx:id="lblPromedioBpm" text="— bpm" styleClass="metric-value"/>
+                    <Label text="Promedio reciente" styleClass="muted"/>
+                </VBox>
+            </HBox>
+            <TabPane fx:id="tabsPrincipal" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS" styleClass="dashboard-tabs">
+                <tabs>
+                    <Tab text="Registrar sesión">
+                        <content>
+                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="panel-scroll">
+                                <content>
+                                    <VBox spacing="16.0" styleClass="tab-content">
+                                        <HBox spacing="16.0" alignment="CENTER_LEFT" styleClass="section-card">
+                                            <VBox HBox.hgrow="ALWAYS" spacing="6.0">
+                                                <Label text="01  /  SESIÓN" styleClass="eyebrow"/>
+                                                <Label text="Datos del entrenamiento" styleClass="section-title"/>
+                                            </VBox>
+                                            <VBox spacing="6.0"><Label text="Fecha" styleClass="field-label"/><DatePicker fx:id="dpFechaSesion" promptText="Seleccionar fecha" prefWidth="170.0"/></VBox>
+                                            <VBox spacing="6.0"><Label text="Duración (min)" styleClass="field-label"/><TextField fx:id="txtDuracionMinutos" promptText="Ej. 45" prefWidth="120.0"/></VBox>
+                                            <Button fx:id="btnNuevaSesion" text="Nueva sesión" styleClass="outline-button"/>
+                                        </HBox>
+                                        <VBox spacing="10.0" styleClass="section-card">
+                                            <Label text="02  /  EJERCICIOS REALIZADOS" styleClass="eyebrow"/>
+                                            <Label text="Añadir ejercicio" styleClass="section-title"/>
+                                            <HBox alignment="BOTTOM_LEFT" spacing="12.0">
+                                                <VBox HBox.hgrow="ALWAYS" spacing="5.0"><Label text="Ejercicio" styleClass="field-label"/><TextField fx:id="txtNombreEjercicio" promptText="Ej. Dominadas"/></VBox>
+                                                <VBox HBox.hgrow="ALWAYS" spacing="5.0"><Label text="Grupo muscular" styleClass="field-label"/><ComboBox fx:id="cmbGrupoMuscular" promptText="Seleccionar" maxWidth="Infinity"/></VBox>
+                                                <VBox HBox.hgrow="ALWAYS" spacing="5.0"><Label text="Repeticiones por serie" styleClass="field-label"/><TextField fx:id="txtRepeticiones" promptText="Ej. 5, 4, 3"/></VBox>
+                                                <VBox spacing="5.0"><Label text="Lastre (kg)" styleClass="field-label"/><TextField fx:id="txtLastreKg" promptText="0" prefWidth="90.0"/></VBox>
+                                                <Button fx:id="btnAgregarEjercicio" text="+ Añadir" styleClass="primary-button"/>
+                                            </HBox>
+                                            <Label text="Separa las repeticiones de cada serie con comas. Las series se calculan según la lista." wrapText="true" styleClass="muted"/>
+                                        </VBox>
+                                        <VBox spacing="10.0" styleClass="section-card">
+                                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                <Label text="Ejercicios de esta sesión" styleClass="section-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                                <Button fx:id="btnEliminarEjercicio" text="Quitar seleccionado" styleClass="outline-button"/>
+                                            </HBox>
+                                            <TableView fx:id="tblEjerciciosSesion" prefHeight="220.0" styleClass="data-table">
+                                                <columns>
+                                                    <TableColumn fx:id="colEjercicio" text="Ejercicio" prefWidth="225.0"/>
+                                                    <TableColumn fx:id="colGrupo" text="Grupo muscular" prefWidth="180.0"/>
+                                                    <TableColumn fx:id="colSeries" text="Series" prefWidth="85.0"/>
+                                                    <TableColumn fx:id="colRepeticiones" text="Repeticiones" prefWidth="190.0"/>
+                                                    <TableColumn fx:id="colLastre" text="Lastre (kg)" prefWidth="110.0"/>
+                                                </columns>
+                                                <placeholder><Label text="Aún no hay ejercicios en esta sesión." styleClass="muted"/></placeholder>
+                                            </TableView>
+                                            <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                                                <Label fx:id="lblEstadoSesion" text="Sin guardar" styleClass="muted" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                                <Button fx:id="btnGuardarSesion" text="Guardar sesión" styleClass="primary-button"/>
+                                            </HBox>
+                                        </VBox>
+                                    </VBox>
+                                </content>
+                            </ScrollPane>
+                        </content>
+                    </Tab>
+                    <Tab text="Historial y progreso">
+                        <content>
+                            <VBox spacing="14.0" styleClass="tab-content">
+                                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                    <VBox HBox.hgrow="ALWAYS" spacing="4.0"><Label text="Historial de sesiones" styleClass="section-title"/><Label text="Consulta tus entrenamientos y compara tu rendimiento." styleClass="muted"/></VBox>
+                                    <TextField fx:id="txtBuscarEjercicio" promptText="Buscar ejercicio" prefWidth="230.0"/>
+                                    <Button fx:id="btnActualizarHistorial" text="Actualizar" styleClass="outline-button"/>
+                                </HBox>
+                                <TableView fx:id="tblHistorial" VBox.vgrow="ALWAYS" styleClass="data-table">
+                                    <columns>
+                                        <TableColumn fx:id="colFechaHistorial" text="Fecha" prefWidth="155.0"/>
+                                        <TableColumn fx:id="colDuracionHistorial" text="Duración (min)" prefWidth="170.0"/>
+                                        <TableColumn fx:id="colEjerciciosHistorial" text="Ejercicios" prefWidth="180.0"/>
+                                        <TableColumn fx:id="colRepeticionesHistorial" text="Repeticiones" prefWidth="185.0"/>
+                                    </columns>
+                                    <placeholder><Label text="Tus sesiones guardadas aparecerán aquí." styleClass="muted"/></placeholder>
+                                </TableView>
+                                <HBox alignment="CENTER_RIGHT" spacing="10.0"><Button fx:id="btnVerSesion" text="Ver detalle" styleClass="outline-button"/><Button fx:id="btnVerProgreso" text="Ver progreso" styleClass="primary-button"/></HBox>
+                            </VBox>
+                        </content>
+                    </Tab>
+                    <Tab text="Recuperación">
+                        <content>
+                            <VBox spacing="16.0" styleClass="tab-content">
+                                <VBox spacing="5.0"><Label text="Descanso y recuperación" styleClass="section-title"/><Label text="Registra el descanso y las pulsaciones nocturnas como datos de seguimiento." wrapText="true" styleClass="muted"/></VBox>
+                                <HBox alignment="BOTTOM_LEFT" spacing="14.0" styleClass="section-card">
+                                    <VBox spacing="6.0" HBox.hgrow="ALWAYS"><Label text="Fecha (día al despertar)" styleClass="field-label"/><DatePicker fx:id="dpFechaRecuperacion" promptText="Seleccionar fecha" maxWidth="Infinity"/></VBox>
+                                    <VBox spacing="6.0" HBox.hgrow="ALWAYS"><Label text="Horas de sueño" styleClass="field-label"/><TextField fx:id="txtHorasSueno" promptText="Ej. 7,5"/></VBox>
+                                    <VBox spacing="6.0" HBox.hgrow="ALWAYS"><Label text="FC nocturna promedio (bpm)" styleClass="field-label"/><TextField fx:id="txtFrecuenciaBpm" promptText="Opcional"/></VBox>
+                                    <Button fx:id="btnGuardarRecuperacion" text="Guardar registro" styleClass="primary-button"/>
+                                </HBox>
+                                <TableView fx:id="tblRecuperacion" VBox.vgrow="ALWAYS" styleClass="data-table">
+                                    <columns>
+                                        <TableColumn fx:id="colFechaRecuperacion" text="Fecha" prefWidth="200.0"/>
+                                        <TableColumn fx:id="colHorasSueno" text="Horas de sueño" prefWidth="225.0"/>
+                                        <TableColumn fx:id="colBpm" text="Frecuencia (BPM)" prefWidth="245.0"/>
+                                    </columns>
+                                    <placeholder><Label text="No hay registros de recuperación." styleClass="muted"/></placeholder>
+                                </TableView>
+                                <Label fx:id="lblEstadoRecuperacion" text="Datos descriptivos de seguimiento, no diagnóstico médico." styleClass="muted"/>
+                            </VBox>
+                        </content>
+                    </Tab>
+                </tabs>
+            </TabPane>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="footer">
+            <Label text="CALISTRACK" styleClass="eyebrow"/>
+            <Label text="Tus registros, tu progreso." HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="muted"/>
+            <Label fx:id="lblEstadoConexion" text="Base de datos sin conectar" styleClass="pill"/>
+        </HBox>
+    </bottom>
+</BorderPane>
