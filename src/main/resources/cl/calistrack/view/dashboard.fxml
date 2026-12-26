@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" prefWidth="1180.0" prefHeight="800.0" minWidth="850.0" minHeight="650.0" stylesheets="@calistrack.css" styleClass="app-root">
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" prefWidth="1180.0" prefHeight="900.0" minWidth="1000.0" minHeight="650.0" stylesheets="@calistrack.css" styleClass="app-root">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="topbar">
             <VBox spacing="4.0" HBox.hgrow="ALWAYS">
@@ -52,9 +52,10 @@
                 <tabs>
                     <Tab text="Registrar sesión">
                         <content>
-                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="panel-scroll">
+                            <VBox styleClass="tab-shell" spacing="0.0">
+                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="panel-scroll">
                                 <content>
-                                    <VBox spacing="16.0" styleClass="tab-content">
+                                    <VBox spacing="11.0" styleClass="tab-content">
                                         <HBox spacing="16.0" alignment="CENTER_LEFT" styleClass="section-card">
                                             <VBox HBox.hgrow="ALWAYS" spacing="6.0">
                                                 <Label text="01  /  SESIÓN" styleClass="eyebrow"/>
@@ -81,7 +82,7 @@
                                                 <Label text="Ejercicios de esta sesión" styleClass="section-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
                                                 <Button fx:id="btnEliminarEjercicio" text="Quitar seleccionado" styleClass="outline-button"/>
                                             </HBox>
-                                            <TableView fx:id="tblEjerciciosSesion" prefHeight="220.0" styleClass="data-table">
+                                            <TableView fx:id="tblEjerciciosSesion" prefHeight="155.0" styleClass="data-table">
                                                 <columns>
                                                     <TableColumn fx:id="colEjercicio" text="Ejercicio" prefWidth="225.0"/>
                                                     <TableColumn fx:id="colGrupo" text="Grupo muscular" prefWidth="180.0"/>
@@ -91,14 +92,16 @@
                                                 </columns>
                                                 <placeholder><Label text="Aún no hay ejercicios en esta sesión." styleClass="muted"/></placeholder>
                                             </TableView>
-                                            <HBox alignment="CENTER_RIGHT" spacing="12.0">
-                                                <Label fx:id="lblEstadoSesion" text="Sin guardar" styleClass="muted" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                                <Button fx:id="btnGuardarSesion" text="Guardar sesión" styleClass="primary-button"/>
-                                            </HBox>
+
                                         </VBox>
                                     </VBox>
                                 </content>
                             </ScrollPane>
+                            <HBox alignment="CENTER_RIGHT" spacing="12.0" styleClass="session-bar">
+                                <Label fx:id="lblEstadoSesion" text="Sin guardar" styleClass="muted" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                <Button fx:id="btnGuardarSesion" text="Guardar sesión" styleClass="primary-button"/>
+                            </HBox>
+                            </VBox>
                         </content>
                     </Tab>
                     <Tab text="Historial y progreso">
