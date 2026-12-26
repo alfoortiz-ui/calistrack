@@ -1,0 +1,19 @@
+# Java / Maven
+*.class
+target/
+.idea/
+*.iml
+.vscode/
+
+# Secrets and personal records
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+/data/
+/records/
+*.db
+*.sqlite
+*.sqlite3
+*.log
