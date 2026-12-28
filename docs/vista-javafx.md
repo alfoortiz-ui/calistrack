@@ -1,6 +1,6 @@
 # Vista JavaFX y conexión de capas
 
-Abrir `src/main/resources/cl/calistrack/view/dashboard.fxml` desde Scene Builder. El CSS está junto al archivo y se carga automáticamente. Dimensiones sugeridas: 1180 × 900. La vista no guarda datos ni necesita un servidor.
+Abrir `../src/main/java/cl.calistrack` desde Scene Builder. El CSS está junto al archivo y se carga automáticamente. Dimensiones sugeridas: 1180 × 900. La vista no guarda datos ni necesita un servidor.
 
 ## Contrato de la vista
 - Registro: fecha, duración, ejercicio, grupo, lista de repeticiones separadas por coma y lastre. `btnNuevaSesion`, `btnAgregarEjercicio`, `btnEliminarEjercicio` y `btnGuardarSesion`.
